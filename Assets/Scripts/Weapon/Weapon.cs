@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.Events;
 using System.Collections.Generic;
 
@@ -15,6 +16,7 @@ public class Weapon : MonoBehaviour
     public float accuracy;
     [Tooltip("The worst possible inaccurate shot is this many degrees off target.")]
     public float maxAccuracyRotation;
+    public Sprite icon;
 
     public void PullTrigger(int attackNumber = 0)
     {

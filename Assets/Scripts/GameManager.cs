@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -39,6 +40,9 @@ public class GameManager : MonoBehaviour
 
         // Set our bool
         isPaused = true;
+
+        // Load our pause menu scene!
+        SceneManager.LoadScene("PauseMenu", LoadSceneMode.Additive);
     }
 
     public void UnpauseGame()
@@ -48,6 +52,9 @@ public class GameManager : MonoBehaviour
 
         // Set our bool
         isPaused = false;
+
+        // Remove the pause menu scene
+        SceneManager.UnloadSceneAsync("PauseMenu");
     }
 
     public void TogglePause()

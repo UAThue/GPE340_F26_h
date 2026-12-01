@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class ControllerPlayer : Controller
 {
     public Camera viewCamera;
+    public int lives = 3;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -14,6 +15,9 @@ public class ControllerPlayer : Controller
     // Update is called once per frame
     void Update()
     {
+        // Exit early if the gameplay is paused
+        if (GameManager.instance.isPaused) return;
+
         // Move based on controller input
         MakeDecisions();
     }
