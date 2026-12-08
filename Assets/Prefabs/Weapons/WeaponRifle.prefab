@@ -145,8 +145,8 @@ MonoBehaviour:
   LHPoint: {fileID: 1746590163460546757}
   RHHint: {fileID: 8778237150915451162}
   LHHint: {fileID: 3621068010576939687}
-  accuracy: 0
-  maxAccuracyRotation: 45
+  accuracy: 1
+  maxAccuracyRotation: 15
   icon: {fileID: 21300000, guid: 9f35ba101f2345748b67696b0cafa8a4, type: 3}
 --- !u!114 &7752468975113905467
 MonoBehaviour:

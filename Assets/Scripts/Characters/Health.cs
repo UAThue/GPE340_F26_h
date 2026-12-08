@@ -7,6 +7,7 @@ public class Health : MonoBehaviour
     public float maxHealth;
     public UnityEvent OnHeal;
     public UnityEvent OnTakeDamage;
+    public UnityEvent OnDie;
 
     /// <summary>
     /// Heal the pawn for a given amount of health
@@ -52,7 +53,14 @@ public class Health : MonoBehaviour
         // Subtract from health without going under 0
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+
         // Also do anything our designers have added when taking damage!
         OnTakeDamage.Invoke();
+
+        // Die if we run out of health
+        if (currentHealth <= 0)
+        {
+            OnDie.Invoke();
+        }
     }
 }
